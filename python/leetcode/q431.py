@@ -25,3 +25,14 @@ class Solution:
                 if curr.next:
                     child_tail.next = curr.next
                     curr.next.prev = child_tail
+                
+                # 3. Connect curr to curr.child
+                curr.next = curr.child
+                curr.child.prev = curr
+                
+                # 4. Clear the child pointer
+                curr.child = None
+            
+            curr = curr.next
+            
+        return head
