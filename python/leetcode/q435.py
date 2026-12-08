@@ -9,3 +9,10 @@ class Solution:
                 left += 1
             while left < right and chars[right] not in vowels:
                 right -= 1
+
+            if left < right:
+                chars[left], chars[right] = chars[right], chars[left]
+                left += 1
+                right -= 1
+
+        return "".join(chars)
