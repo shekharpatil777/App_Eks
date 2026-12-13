@@ -28,3 +28,10 @@ class Solution:
             successor = root.right
             while successor.left:
                 successor = successor.left
+
+            # Replace current node's value with successor's value
+            root.val = successor.val
+            # Delete the duplicate successor node from the right subtree
+            root.right = self.deleteNode(root.right, successor.val)
+
+        return root
