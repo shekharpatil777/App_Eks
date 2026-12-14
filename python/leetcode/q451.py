@@ -11,3 +11,11 @@ class Solution:
         
         for char, freq in counts.items():
             buckets[freq].append(char)
+            
+        # 3. Build result string from highest frequency to lowest: O(n)
+        result = []
+        for freq in range(max_freq, 0, -1):
+            for char in buckets[freq]:
+                result.append(char * freq)
+                
+        return "".join(result)
