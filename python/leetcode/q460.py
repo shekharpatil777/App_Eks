@@ -75,3 +75,8 @@ class LFUCache:
         if len(self.key_to_node) >= self.capacity:
             evicted = self.freq_to_list[self.min_freq].pop_tail()
             del self.key_to_node[evicted.key]
+
+        new_node = Node(key, value)
+        self.key_to_node[key] = new_node
+        self.freq_to_list[1].add_to_head(new_node)
+        self.min_freq = 1
