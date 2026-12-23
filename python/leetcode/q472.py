@@ -16,4 +16,11 @@ class Solution:
 
                 if prefix in word_set:
                     # Valid if suffix is directly in the set OR can be formed recursively
+                    if suffix in word_set or can_form(suffix):
+                        memo[word] = True
+                        return True
 
+            memo[word] = False
+            return False
+
+        return [word for word in words if can_form(word)]
