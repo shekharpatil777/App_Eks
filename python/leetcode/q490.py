@@ -20,3 +20,10 @@ class Solution:
                 while 0 <= nr + dr < m and 0 <= nc + dc < n and maze[nr + dr][nc + dc] == 0:
                     nr += dr
                     nc += dc
+
+                # (nr, nc) is now the stopping position
+                if (nr, nc) not in visited:
+                    visited.add((nr, nc))
+                    queue.append((nr, nc))
+
+        return False
